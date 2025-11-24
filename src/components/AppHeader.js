@@ -23,9 +23,6 @@ export default function AppHeader({ navigation, route, options, back }) {
       <Text numberOfLines={1} style={styles.title}>{title}</Text>
 
       <View style={styles.right}>
-        <TouchableOpacity onPress={goWelcome} style={styles.exitBtn}>
-          <Text style={styles.exitText}>Salir</Text>
-        </TouchableOpacity>
         <Image source={require('../../assets/Logo Citien XELA.png')} style={styles.citeinLogo} />
       </View>
     </View>

@@ -1,0 +1,52 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Introducción a la Inteligencia Artificial",
+      "speaker": "Dra. Ana García",
+      "time": "10:00 - 11:30",
+      "room": "Salón A",
+      "description": "Una introducción a los conceptos básicos de IA y sus aplicaciones en educación."
+    },
+    {
+      "id": 2,
+      "title": "Desarrollo de Apps Móviles",
+      "speaker": "Ing. Carlos López",
+      "time": "12:00 - 13:30",
+      "room": "Salón 101",
+      "description": "Mejores prácticas para crear aplicaciones móviles multiplataforma."
+    },
+    {
+      "id": 3,
+      "title": "Seguridad Informática en IoT",
+      "speaker": "MSc. Laura Méndez",
+      "time": "14:00 - 15:00",
+      "room": "Salón B",
+      "description": "Retos y soluciones de seguridad para dispositivos conectados."
+    },
+    {
+      "id": 4,
+      "title": "Taller de UX/UI",
+      "speaker": "Prof. Miguel Ruiz",
+      "time": "15:30 - 17:00",
+      "room": "Laboratorio",
+      "description": "Taller práctico sobre diseño de interfaces y experiencia de usuario."
+    },
+    {
+      "id": 5,
+      "title": "Big Data y Análisis",
+      "speaker": "Dra. Paula Fernández",
+      "time": "09:00 - 10:00",
+      "room": "Salón C",
+      "description": "Introducción a técnicas de análisis y visualización de grandes volúmenes de datos."
+    },
+    {
+      "id": 6,
+      "title": "Robótica Educativa",
+      "speaker": "Ing. Roberto Gómez",
+      "time": "17:30 - 19:00",
+      "room": "Taller",
+      "description": "Aplicaciones de la robótica en la formación práctica y enseñanza."
+    }
+  ]
+}

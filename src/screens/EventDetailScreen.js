@@ -9,8 +9,18 @@ export default function EventDetailScreen({ route }) {
   const { favorites, toggleFavorite } = useContext(AppContext);
 
   useEffect(() => {
-    const e = getEventById(id);
-    setEvent(e);
+    let mounted = true;
+    (async () => {
+      try {
+        const e = await getEventById(id);
+        if (mounted) setEvent(e);
+      } catch (err) {
+        console.warn('[EventDetailScreen] failed to load event', err && err.message);
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
   }, [id]);
 
   if (!event) return <ActivityIndicator style={{ flex: 1 }} />;

@@ -9,7 +9,9 @@ import FavoritesScreen from '../screens/FavoritesScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import QRScreen from '../screens/QRScreen';
 import AttendanceView from '../screens/AttendanceView';
+import LogoutScreen from '../screens/LogoutScreen';
 import AppHeader from '../components/AppHeader';
+import { Ionicons } from '@expo/vector-icons';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -17,8 +19,8 @@ const Tab = createBottomTabNavigator();
 function EventsStack() {
   return (
     <Stack.Navigator screenOptions={{ header: (props) => <AppHeader {...props} /> }}>
-      <Stack.Screen name="Events" component={EventsScreen} options={{ title: 'Conferencias' }} />
-      <Stack.Screen name="EventDetail" component={EventDetailScreen} options={{ title: 'Detalle' }} />
+      <Stack.Screen name="Events" component={EventsScreen} options={{ title: 'Conf. y Tall.' }} />
+      <Stack.Screen name="EventDetail" component={EventDetailScreen} options={{ title: 'Detalle de evento' }} />
     </Stack.Navigator>
   );
 }
@@ -49,10 +51,47 @@ export default function AppNavigator() {
         <Stack.Screen name="Welcome" component={WelcomeScreen} />
         <Stack.Screen name="MainTabs">
           {() => (
-            <Tab.Navigator screenOptions={{ headerShown: false }}>
-              <Tab.Screen name="Conferencias" component={EventsStack} />
-              <Tab.Screen name="Favoritos" component={FavoritesStack} />
-              <Tab.Screen name="Perfil" component={ProfileStack} />
+            <Tab.Navigator
+              screenOptions={{
+                headerShown: false,
+                tabBarActiveTintColor: '#0b8043',
+                tabBarInactiveTintColor: '#6b7280',
+                tabBarShowLabel: true,
+                tabBarStyle: { height: 64, paddingBottom: 6 },
+              }}
+            >
+              <Tab.Screen
+                name="Conferencias"
+                component={EventsStack}
+                options={{
+                  tabBarLabel: 'C y T',
+                  tabBarIcon: ({ color, size }) => <Ionicons name="list" size={size} color={color} />,
+                }}
+              />
+              <Tab.Screen
+                name="Favoritos"
+                component={FavoritesStack}
+                options={{
+                  tabBarLabel: 'Favoritos',
+                  tabBarIcon: ({ color, size }) => <Ionicons name="star-outline" size={size} color={color} />,
+                }}
+              />
+              <Tab.Screen
+                name="Perfil"
+                component={ProfileStack}
+                options={{
+                  tabBarLabel: 'Perfil',
+                  tabBarIcon: ({ color, size }) => <Ionicons name="person" size={size} color={color} />,
+                }}
+              />
+              <Tab.Screen
+                name="Salir"
+                component={LogoutScreen}
+                options={{
+                  tabBarLabel: 'Salir',
+                  tabBarIcon: ({ color, size }) => <Ionicons name="log-out-outline" size={size} color={color} />,
+                }}
+              />
             </Tab.Navigator>
           )}
         </Stack.Screen>
